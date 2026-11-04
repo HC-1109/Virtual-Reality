@@ -19,17 +19,23 @@ window.addEventListener("DOMContentLoaded",function() {
   }
 
   //Challenge 1: Create an array to store 20 clouds in random positions
-  cloud = new Cloud(-5,10,-1);
   let clouds = []
   for(let i=0; i<20; i++){
-    let c=new Cloud(i,0,i)
+    let x = rnd(-20,20);
+    let y = rnd(5,20);
+    let z = rnd(-20,20);
+    let c = new Cloud(x,y,z)
     clouds.push(c)
   }
+  let cloud = new Cloud(0,10,0);
 
   //Challenge 3: Create an array to store 100 snowflakes in random positions
   let snowflakes = []
-  for(let i=0; i<10; i++){
-    let s=new Snowflake(i,0,i)
+  for(let i=0; i<100; i++){
+    let x = rnd(-20,20);
+    let y = rnd (5,20);
+    let z = rnd(-20,20);
+    let s = new Snowflake(x,y,z)
     snowflakes.push(s)
   }
 
@@ -42,15 +48,13 @@ function loop(){
   }
   cloud.fly();
   //Challenge 2: Traverse your array of clouds and make each cloud fly
-  for(let i=0; i<clouds.length; i++){
-    let c=clouds[i];
-    c.fly()
+  for(let c of clouds){
+    cloud.fly();
   }
 
   //Challenge 4: Traverse your array of snowflakes and make each snowflake fall
-  for(let i=0; i<snowflakes.length; i++){
-    let s=snowflakes[i];
-    s.fall()
+  for(let s of snowflakes){
+    snowflake.fall();
   }
   
   window.requestAnimationFrame( loop );

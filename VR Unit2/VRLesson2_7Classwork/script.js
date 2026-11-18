@@ -6,6 +6,12 @@ window.addEventListener("DOMContentLoaded",function() {
   dudeTemplate = document.querySelector("#dudeTemplate");
 
   //Challenge 4: Create an array of dudes at random locations.
+  for(let i = 0; i < 100; i++){
+    let x = rnd(-20,20);
+    let z = rnd(-20,20);
+    dude = new Dude(x, 1, z);
+    dudes.dude(push);
+  }
   
   loop();  
 })
